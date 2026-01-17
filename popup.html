@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #333;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .mode-card {
+      background: #252542;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .mode-card:hover {
+      background: #2d2d52;
+    }
+
+    .mode-card.active {
+      border-color: #4f46e5;
+    }
+
+    .mode-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .mode-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .mode-shortcut {
+      font-size: 10px;
+      color: #888;
+      background: #1a1a2e;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .mode-desc {
+      font-size: 12px;
+      color: #aaa;
+      line-height: 1.4;
+    }
+
+    .mode-preview {
+      margin-top: 10px;
+      padding: 10px;
+      background: #1a1a2e;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .bionic-preview span {
+      font-weight: 700;
+    }
+
+    .rsvp-preview {
+      text-align: center;
+      font-family: monospace;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .rsvp-preview .focus {
+      color: #ef4444;
+      font-weight: 700;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #444;
+    }
+
+    .status-dot.active {
+      background: #22c55e;
+    }
+
+    .status-text {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #333;
+    }
+
+    .footer p {
+      font-size: 10px;
+      color: #666;
+    }
+
+    .tip {
+      background: #252542;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #888;
+    }
+
+    .tip strong {
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>⚡ Speed Reader</h1>
+    <p>Read faster with Bionic Reading & RSVP</p>
+  </div>
+
+  <div class="mode-card" id="bionic-card">
+    <div class="mode-header">
+      <span class="mode-title">📖 Bionic Reading</span>
+      <span class="mode-shortcut">Alt+B</span>
+    </div>
+    <div class="mode-desc">Bold the first part of words to guide your eyes faster</div>
+    <div class="mode-preview bionic-preview">
+      <span>Thi</span>s is <span>ho</span>w <span>bio</span>nic <span>rea</span>ding <span>wor</span>ks.
+    </div>
+    <div class="status">
+      <div class="status-dot" id="bionic-status"></div>
+      <span class="status-text" id="bionic-status-text">Click to enable</span>
+    </div>
+  </div>
+
+  <div class="mode-card" id="rsvp-card">
+    <div class="mode-header">
+      <span class="mode-title">🎯 RSVP Mode</span>
+      <span class="mode-shortcut">Alt+R</span>
+    </div>
+    <div class="mode-desc">One word at a time with focus point highlighting</div>
+    <div class="mode-preview rsvp-preview">
+      rea<span class="focus">d</span>ing
+    </div>
+    <div class="status">
+      <div class="status-dot" id="rsvp-status"></div>
+      <span class="status-text" id="rsvp-status-text">Click to start</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Tip:</strong> Select text first, then use RSVP to read just that selection.
+  </div>
+
+  <div class="footer">
+    <p>Works on most websites. RSVP works on Notion too!</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

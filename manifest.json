@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Speed Reader",
+  "version": "1.0.0",
+  "description": "Speed-read documents with Bionic Reading and RSVP modes",
+  "permissions": ["activeTab", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "commands": {
+    "toggle-bionic": {
+      "suggested_key": {
+        "default": "Alt+B"
+      },
+      "description": "Toggle Bionic Reading mode"
+    },
+    "toggle-rsvp": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "Toggle RSVP mode"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
